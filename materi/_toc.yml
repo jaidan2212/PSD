@@ -19,3 +19,6 @@ chapters:
   - file: Tugas_PSD_LULC_Final
   - file: identifikasi_klasifikasi_suara
   - file: ekstraksi_fitur_citra_digital
+  - file: ekstraksi_fitur_citra
+    sections:
+      - file: lampiran_yolo_dan_dataset_citra

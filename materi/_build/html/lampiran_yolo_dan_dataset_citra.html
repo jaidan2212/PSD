@@ -1,0 +1,736 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Skrip Pelatihan YOLOv8 (yolo.py) dan Dataset 40 Fitur (dataset_fitur_citra.csv) &#8212; Tugas PSD</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'lampiran_yolo_dan_dataset_citra';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Analisis dan Klasifikasi Citra Digital: Kondisi Rak Sandal dan Sepatu" href="ekstraksi_fitur_citra.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/foto.png" class="logo__image only-light" alt="Tugas PSD - Home"/>
+    <script>document.write(`<img src="_static/foto.png" class="logo__image only-dark" alt="Tugas PSD - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Analisis Kualitas Udara (Polutan NO2) Area Suramadu
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="business_understanding.html">1. Business Understanding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="data_understanding.html">2. Data Understanding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_pengumpulan_data.html">Bab 1: Pengumpulan Data, Preprocessing, dan Ekstraksi Fitur <em>Time-Series</em> NO2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="2_database_dan_analisis.html">Bab 2: Sentralisasi Data, Manajemen Database, dan Analisis Statistik Deskriptif</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eda.html">3. Exploratory Data Analysis (EDA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="time_series.html">Analisis Time Series: Persiapan Data Kualitas Udara (NO2) Suramadu</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conclusion.html">4. Kesimpulan dan Rekomendasi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="eda_polutan.html">Bagian 1: Eksplorasi Data (EDA) Time Series pada Setiap Polutan</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="Bagian%202%20Analisis%20dan%20Perhitungan%20Manual%20Fitur%20TSFEL.html">Bagian 2: Analisis dan Perhitungan Manual Fitur TSFEL</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="Bagian%203%20Pemodelan%20Machine%20Learning%20%26%20Evaluasi%20K-Means.html">Bagian 3: Pemodelan Machine Learning &amp; Evaluasi K-Means</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tahap1_pengambilan_data_eda.html">Tahap 1 - Pengambilan Data &amp; Exploratory Data Analysis (EDA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tahap2_reduksi_dimensi.html">Tahap 2 - Reduksi Dimensi: 204 -&gt; 203 -&gt; 74 -&gt; 37</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tahap3_eksperimen_clustering.html">Tahap 3 - Eksperimen Clustering &amp; Analisis Silhouette</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tahap4_kmeans_knime_dan_visualisasi_peta.html">Pemodelan K-Means &amp; Visualisasi Peta Segmentasi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Tugas_PSD_LULC_Final.html">Klasifikasi Penggunaan dan Tutupan Lahan (Land Use / Land Cover) Jawa Timur</a></li>
+<li class="toctree-l1"><a class="reference internal" href="identifikasi_klasifikasi_suara.html">Identifikasi dan Klasifikasi Suara Menggunakan Fitur Audio: Studi Kasus Berisik vs Non-Berisik (Hening)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ekstraksi_fitur_citra_digital.html">Ekstraksi Fitur Citra Digital: Momen Warna RGB, Konversi Grayscale 8-Bit, Fitur Statistik, Tekstur (GLCM &amp; Tamura), dan Morfologi Geometri</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="ekstraksi_fitur_citra.html">Analisis dan Klasifikasi Citra Digital: Kondisi Rak Sandal dan Sepatu</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Skrip Pelatihan YOLOv8 (<code class="docutils literal notranslate"><span class="pre">yolo.py</span></code>) dan Dataset 40 Fitur (<code class="docutils literal notranslate"><span class="pre">dataset_fitur_citra.csv</span></code>)</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/lampiran_yolo_dan_dataset_citra.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Skrip Pelatihan YOLOv8 (yolo.py) dan Dataset 40 Fitur (dataset_fitur_citra.csv)</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unduh-berkas-proyek">1. Unduh Berkas Proyek</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-dataset-dataset-fitur-citra-csv">2. Ringkasan Dataset (<code class="docutils literal notranslate"><span class="pre">dataset_fitur_citra.csv</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kode-sumber-lengkap-yolo-py">3. Kode Sumber Lengkap <code class="docutils literal notranslate"><span class="pre">yolo.py</span></code></a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="skrip-pelatihan-yolov8-yolo-py-dan-dataset-40-fitur-dataset-fitur-citra-csv">
+<h1>Skrip Pelatihan YOLOv8 (<code class="docutils literal notranslate"><span class="pre">yolo.py</span></code>) dan Dataset 40 Fitur (<code class="docutils literal notranslate"><span class="pre">dataset_fitur_citra.csv</span></code>)<a class="headerlink" href="#skrip-pelatihan-yolov8-yolo-py-dan-dataset-40-fitur-dataset-fitur-citra-csv" title="Link to this heading">#</a></h1>
+<p>Halaman lampiran ini menyediakan berkas sumber lengkap dari proyek <strong>Analisis dan Klasifikasi Citra Digital: Kondisi Rak Sandal dan Sepatu</strong> agar dapat diunduh maupun ditinjau langsung melalui web statis.</p>
+<section id="unduh-berkas-proyek">
+<h2>1. Unduh Berkas Proyek<a class="headerlink" href="#unduh-berkas-proyek" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference download internal" download="" href="_downloads/0ca6e8e232af6a40139b39e0a7fb4401/ekstraksi_fitur_citra.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Unduh</span> <span class="pre">Notebook</span> <span class="pre">Lengkap</span> <span class="pre">(ekstraksi_fitur_citra.ipynb)</span></code></a></p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/cce7bec89cd799c87d6f084ebec27db7/dataset_fitur_citra.csv"><code class="xref download docutils literal notranslate"><span class="pre">Unduh</span> <span class="pre">Dataset</span> <span class="pre">Ekstraksi</span> <span class="pre">Fitur</span> <span class="pre">(dataset_fitur_citra.csv)</span></code></a></p></li>
+<li><p><a class="reference download internal" download="" href="_downloads/fe52df09675631ec10babb481792a503/yolo.py"><code class="xref download docutils literal notranslate"><span class="pre">Unduh</span> <span class="pre">Skrip</span> <span class="pre">Pelatihan</span> <span class="pre">YOLOv8</span> <span class="pre">(yolo.py)</span></code></a></p></li>
+</ul>
+</section>
+<section id="ringkasan-dataset-dataset-fitur-citra-csv">
+<h2>2. Ringkasan Dataset (<code class="docutils literal notranslate"><span class="pre">dataset_fitur_citra.csv</span></code>)<a class="headerlink" href="#ringkasan-dataset-dataset-fitur-citra-csv" title="Link to this heading">#</a></h2>
+<p>Dataset berisi <strong>382 baris data bersih</strong> (hasil deduplikasi terhadap 388 berkas citra awal) dengan <strong>42 kolom</strong> (<code class="docutils literal notranslate"><span class="pre">filename</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, serta <strong>40 fitur struktur, tekstur, geometri spasial, dan <em>pair-matching</em></strong> bebas bias warna):</p>
+<ul class="simple">
+<li><p><strong>Distribusi kelas target (<code class="docutils literal notranslate"><span class="pre">label</span></code>):</strong> <code class="docutils literal notranslate"><span class="pre">berantakan</span></code> = 200 citra, <code class="docutils literal notranslate"><span class="pre">rapi</span></code> = 182 citra.</p></li>
+<li><p><strong>Kelompok fitur utama:</strong></p>
+<ol class="arabic simple">
+<li><p><strong>GLCM 32-level (5 fitur):</strong> <code class="docutils literal notranslate"><span class="pre">glcm_energy</span></code>, <code class="docutils literal notranslate"><span class="pre">glcm_entropy</span></code>, <code class="docutils literal notranslate"><span class="pre">glcm_contrast</span></code>, <code class="docutils literal notranslate"><span class="pre">glcm_corr</span></code>, <code class="docutils literal notranslate"><span class="pre">glcm_homog</span></code>.</p></li>
+<li><p><strong>Local Binary Pattern (2 fitur):</strong> <code class="docutils literal notranslate"><span class="pre">lbp_entropy</span></code>, <code class="docutils literal notranslate"><span class="pre">lbp_uniform_max</span></code>.</p></li>
+<li><p><strong>Orientasi Gradien Sobel ROI Penuh &amp; Tengah 70% (8 fitur):</strong> <code class="docutils literal notranslate"><span class="pre">roi_ori_entropy</span></code>, <code class="docutils literal notranslate"><span class="pre">roi_dom_angle_ratio</span></code>, <code class="docutils literal notranslate"><span class="pre">roi_cardinal_ratio</span></code>, <code class="docutils literal notranslate"><span class="pre">roi_ori_std</span></code>, <code class="docutils literal notranslate"><span class="pre">ctr_ori_entropy</span></code>, <code class="docutils literal notranslate"><span class="pre">ctr_dom_angle_ratio</span></code>, <code class="docutils literal notranslate"><span class="pre">ctr_cardinal_ratio</span></code>, <code class="docutils literal notranslate"><span class="pre">ctr_ori_std</span></code>.</p></li>
+<li><p><strong>Kerapatan Tepi Auto-Canny &amp; Profil Proyeksi (5 fitur):</strong> <code class="docutils literal notranslate"><span class="pre">edge_density</span></code>, <code class="docutils literal notranslate"><span class="pre">ctr_edge_density</span></code>, <code class="docutils literal notranslate"><span class="pre">edge_ctr_ratio</span></code>, <code class="docutils literal notranslate"><span class="pre">row_proj_cv</span></code>, <code class="docutils literal notranslate"><span class="pre">col_proj_cv</span></code>.</p></li>
+<li><p><strong>Garis Hough Sirkular &amp; HOG (6 fitur):</strong> <code class="docutils literal notranslate"><span class="pre">line_circ_var</span></code>, <code class="docutils literal notranslate"><span class="pre">line_angle_std</span></code>, <code class="docutils literal notranslate"><span class="pre">line_count</span></code>, <code class="docutils literal notranslate"><span class="pre">hog_entropy</span></code>, <code class="docutils literal notranslate"><span class="pre">hog_std</span></code>, <code class="docutils literal notranslate"><span class="pre">hog_p90</span></code>.</p></li>
+<li><p><strong>Grid Spasial 4x4 &amp; Geometri Kontur Objek (10 fitur):</strong> <code class="docutils literal notranslate"><span class="pre">grid_density_std</span></code>, <code class="docutils literal notranslate"><span class="pre">grid_density_cv</span></code>, <code class="docutils literal notranslate"><span class="pre">num_objects</span></code>, <code class="docutils literal notranslate"><span class="pre">obj_angle_std</span></code>, <code class="docutils literal notranslate"><span class="pre">baseline_std</span></code>, <code class="docutils literal notranslate"><span class="pre">aspect_ratio_std</span></code>, <code class="docutils literal notranslate"><span class="pre">overlap_ratio</span></code>, <code class="docutils literal notranslate"><span class="pre">nearest_dist_mean</span></code>, <code class="docutils literal notranslate"><span class="pre">nearest_dist_std</span></code>, <code class="docutils literal notranslate"><span class="pre">dist_all_std</span></code>.</p></li>
+<li><p><strong>Aturan <em>Pair-Matching</em> Sandal Sepasang (4 fitur):</strong> <code class="docutils literal notranslate"><span class="pre">paired_ratio</span></code>, <code class="docutils literal notranslate"><span class="pre">pair_angle_diff_mean</span></code>, <code class="docutils literal notranslate"><span class="pre">pair_dist_cv</span></code>, <code class="docutils literal notranslate"><span class="pre">pair_size_sim_mean</span></code>.</p></li>
+</ol>
+</li>
+</ul>
+</section>
+<section id="kode-sumber-lengkap-yolo-py">
+<h2>3. Kode Sumber Lengkap <code class="docutils literal notranslate"><span class="pre">yolo.py</span></code><a class="headerlink" href="#kode-sumber-lengkap-yolo-py" title="Link to this heading">#</a></h2>
+<p>Skrip berikut menjalankan pelatihan ulang <code class="docutils literal notranslate"><span class="pre">YOLOv8n-cls</span></code> dengan pembagian dataset bebas kebocoran lokasi (<code class="docutils literal notranslate"><span class="pre">GroupShuffleSplit</span></code>) serta empat augmentasi simulasi kamera bergerak (<em>flip</em>, <em>zoom-out</em>, <em>dark_tilt</em>, dan <em>bright_tilt</em>) khusus pada bagian data latih.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">  1</span><span class="sd">&quot;&quot;&quot;Pelatihan ulang YOLOv8n-cls dengan split bebas kebocoran lokasi (GroupShuffleSplit) &amp; augmentasi kamera bergerak.&quot;&quot;&quot;</span>
+<span class="linenos">  2</span>
+<span class="linenos">  3</span><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+<span class="linenos">  4</span>
+<span class="linenos">  5</span><span class="kn">import</span><span class="w"> </span><span class="nn">io</span>
+<span class="linenos">  6</span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="linenos">  7</span><span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="linenos">  8</span><span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="linenos">  9</span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="linenos"> 10</span>
+<span class="linenos"> 11</span><span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+<span class="linenos"> 12</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="linenos"> 13</span><span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span><span class="p">,</span> <span class="n">ImageOps</span>
+<span class="linenos"> 14</span><span class="kn">import</span><span class="w"> </span><span class="nn">pillow_heif</span>
+<span class="linenos"> 15</span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">accuracy_score</span><span class="p">,</span> <span class="n">f1_score</span><span class="p">,</span> <span class="n">precision_score</span><span class="p">,</span> <span class="n">recall_score</span>
+<span class="linenos"> 16</span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">GroupShuffleSplit</span>
+<span class="linenos"> 17</span><span class="kn">from</span><span class="w"> </span><span class="nn">ultralytics</span><span class="w"> </span><span class="kn">import</span> <span class="n">YOLO</span>
+<span class="linenos"> 18</span>
+<span class="linenos"> 19</span><span class="n">pillow_heif</span><span class="o">.</span><span class="n">register_heif_opener</span><span class="p">()</span>
+<span class="linenos"> 20</span>
+<span class="linenos"> 21</span><span class="n">SCRIPT_DIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span>
+<span class="linenos"> 22</span><span class="n">FALLBACK_DIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">&quot;/mnt/OS/Users/OKAN/OneDrive/Dokumen/PSD/materi/citra&quot;</span><span class="p">)</span>
+<span class="linenos"> 23</span><span class="n">BASE_DIR</span> <span class="o">=</span> <span class="n">SCRIPT_DIR</span> <span class="k">if</span> <span class="p">(</span><span class="n">SCRIPT_DIR</span> <span class="o">/</span> <span class="s2">&quot;rapi&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="k">else</span> <span class="n">FALLBACK_DIR</span>
+<span class="linenos"> 24</span><span class="n">ROOT_MODELS_DIR</span> <span class="o">=</span> <span class="n">SCRIPT_DIR</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">&quot;models&quot;</span>
+<span class="linenos"> 25</span><span class="n">YOLO_DATASET_DIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">&quot;/tmp/yolo_sandal_dataset&quot;</span><span class="p">)</span>
+<span class="linenos"> 26</span><span class="n">YOLO_PROJECT_DIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">&quot;/tmp/yolo_train&quot;</span><span class="p">)</span>
+<span class="linenos"> 27</span>
+<span class="linenos"> 28</span>
+<span class="linenos"> 29</span><span class="k">def</span><span class="w"> </span><span class="nf">_collect_deduplicated_images</span><span class="p">(</span><span class="n">data_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">]]:</span>
+<span class="linenos"> 30</span>    <span class="n">entries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos"> 31</span>    <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;berantakan&quot;</span><span class="p">,</span> <span class="s2">&quot;rapi&quot;</span><span class="p">):</span>
+<span class="linenos"> 32</span>        <span class="n">folder</span> <span class="o">=</span> <span class="n">data_dir</span> <span class="o">/</span> <span class="n">label</span>
+<span class="linenos"> 33</span>        <span class="k">for</span> <span class="n">fn</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">folder</span><span class="p">)):</span>
+<span class="linenos"> 34</span>            <span class="n">fpath</span> <span class="o">=</span> <span class="n">folder</span> <span class="o">/</span> <span class="n">fn</span>
+<span class="linenos"> 35</span>            <span class="k">if</span> <span class="n">fpath</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+<span class="linenos"> 36</span>                <span class="n">entries</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">label</span><span class="p">,</span> <span class="n">fn</span><span class="p">,</span> <span class="n">fpath</span><span class="p">))</span>
+<span class="linenos"> 37</span>
+<span class="linenos"> 38</span>    <span class="n">non_heic_stems</span> <span class="o">=</span> <span class="p">{</span>
+<span class="linenos"> 39</span>        <span class="p">(</span><span class="n">lbl</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">fn</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
+<span class="linenos"> 40</span>        <span class="k">for</span> <span class="n">lbl</span><span class="p">,</span> <span class="n">fn</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">entries</span>
+<span class="linenos"> 41</span>        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">fn</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">!=</span> <span class="s2">&quot;.heic&quot;</span>
+<span class="linenos"> 42</span>    <span class="p">}</span>
+<span class="linenos"> 43</span>    <span class="n">dedup</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos"> 44</span>    <span class="k">for</span> <span class="n">lbl</span><span class="p">,</span> <span class="n">fn</span><span class="p">,</span> <span class="n">fpath</span> <span class="ow">in</span> <span class="n">entries</span><span class="p">:</span>
+<span class="linenos"> 45</span>        <span class="n">stem</span><span class="p">,</span> <span class="n">ext</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">fn</span><span class="p">)</span>
+<span class="linenos"> 46</span>        <span class="k">if</span> <span class="n">ext</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;.heic&quot;</span> <span class="ow">and</span> <span class="p">(</span><span class="n">lbl</span><span class="p">,</span> <span class="n">stem</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span> <span class="ow">in</span> <span class="n">non_heic_stems</span><span class="p">:</span>
+<span class="linenos"> 47</span>            <span class="k">continue</span>
+<span class="linenos"> 48</span>        <span class="n">dedup</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">lbl</span><span class="p">,</span> <span class="n">fn</span><span class="p">,</span> <span class="n">fpath</span><span class="p">))</span>
+<span class="linenos"> 49</span>    <span class="k">return</span> <span class="n">dedup</span>
+<span class="linenos"> 50</span>
+<span class="linenos"> 51</span>
+<span class="linenos"> 52</span><span class="k">def</span><span class="w"> </span><span class="nf">_extract_group_id</span><span class="p">(</span><span class="n">filename</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="linenos"> 53</span>    <span class="n">match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;^(\d+-\d+)&quot;</span><span class="p">,</span> <span class="n">filename</span><span class="p">)</span>
+<span class="linenos"> 54</span>    <span class="k">if</span> <span class="n">match</span><span class="p">:</span>
+<span class="linenos"> 55</span>        <span class="k">return</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="linenos"> 56</span>    <span class="n">drv_match</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;^(drv_k\d+)_&quot;</span><span class="p">,</span> <span class="n">filename</span><span class="p">)</span>
+<span class="linenos"> 57</span>    <span class="k">if</span> <span class="n">drv_match</span><span class="p">:</span>
+<span class="linenos"> 58</span>        <span class="k">return</span> <span class="n">drv_match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="linenos"> 59</span>    <span class="k">if</span> <span class="n">filename</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;IMG_20261106&quot;</span><span class="p">):</span>
+<span class="linenos"> 60</span>        <span class="k">return</span> <span class="s2">&quot;drv_k5&quot;</span>
+<span class="linenos"> 61</span>    <span class="k">if</span> <span class="n">filename</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;IMG_20261107&quot;</span><span class="p">):</span>
+<span class="linenos"> 62</span>        <span class="k">return</span> <span class="s2">&quot;drv_k2&quot;</span>
+<span class="linenos"> 63</span>    <span class="k">if</span> <span class="n">filename</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;IMG_20261108&quot;</span><span class="p">):</span>
+<span class="linenos"> 64</span>        <span class="k">return</span> <span class="s2">&quot;drv_k6&quot;</span>
+<span class="linenos"> 65</span>    <span class="k">if</span> <span class="n">filename</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;kosong&quot;</span><span class="p">):</span>
+<span class="linenos"> 66</span>        <span class="k">return</span> <span class="s2">&quot;kosong&quot;</span>
+<span class="linenos"> 67</span>    <span class="k">return</span> <span class="n">filename</span>
+<span class="linenos"> 68</span>
+<span class="linenos"> 69</span>
+<span class="linenos"> 70</span><span class="k">def</span><span class="w"> </span><span class="nf">_generate_camera_augmentations</span><span class="p">(</span><span class="n">img_pil</span><span class="p">:</span> <span class="n">Image</span><span class="o">.</span><span class="n">Image</span><span class="p">,</span> <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Image</span><span class="o">.</span><span class="n">Image</span><span class="p">]]:</span>
+<span class="linenos"> 71</span>    <span class="n">arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">img_pil</span><span class="p">)</span>
+<span class="linenos"> 72</span>    <span class="n">h</span><span class="p">,</span> <span class="n">w</span> <span class="o">=</span> <span class="n">arr</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>
+<span class="linenos"> 73</span>
+<span class="linenos"> 74</span>    <span class="n">aug_flip</span> <span class="o">=</span> <span class="n">ImageOps</span><span class="o">.</span><span class="n">mirror</span><span class="p">(</span><span class="n">img_pil</span><span class="p">)</span>
+<span class="linenos"> 75</span>
+<span class="linenos"> 76</span>    <span class="n">scale</span> <span class="o">=</span> <span class="mf">0.72</span>
+<span class="linenos"> 77</span>    <span class="n">nw</span><span class="p">,</span> <span class="n">nh</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">w</span> <span class="o">*</span> <span class="n">scale</span><span class="p">)),</span> <span class="nb">max</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">h</span> <span class="o">*</span> <span class="n">scale</span><span class="p">))</span>
+<span class="linenos"> 78</span>    <span class="n">small</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">resize</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="p">(</span><span class="n">nw</span><span class="p">,</span> <span class="n">nh</span><span class="p">),</span> <span class="n">interpolation</span><span class="o">=</span><span class="n">cv2</span><span class="o">.</span><span class="n">INTER_AREA</span><span class="p">)</span>
+<span class="linenos"> 79</span>    <span class="n">top</span> <span class="o">=</span> <span class="p">(</span><span class="n">h</span> <span class="o">-</span> <span class="n">nh</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+<span class="linenos"> 80</span>    <span class="n">bottom</span> <span class="o">=</span> <span class="n">h</span> <span class="o">-</span> <span class="n">nh</span> <span class="o">-</span> <span class="n">top</span>
+<span class="linenos"> 81</span>    <span class="n">left</span> <span class="o">=</span> <span class="p">(</span><span class="n">w</span> <span class="o">-</span> <span class="n">nw</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+<span class="linenos"> 82</span>    <span class="n">right</span> <span class="o">=</span> <span class="n">w</span> <span class="o">-</span> <span class="n">nw</span> <span class="o">-</span> <span class="n">left</span>
+<span class="linenos"> 83</span>    <span class="n">aug_zoom</span> <span class="o">=</span> <span class="n">Image</span><span class="o">.</span><span class="n">fromarray</span><span class="p">(</span>
+<span class="linenos"> 84</span>        <span class="n">cv2</span><span class="o">.</span><span class="n">copyMakeBorder</span><span class="p">(</span><span class="n">small</span><span class="p">,</span> <span class="n">top</span><span class="p">,</span> <span class="n">bottom</span><span class="p">,</span> <span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">BORDER_REFLECT_101</span><span class="p">)</span>
+<span class="linenos"> 85</span>    <span class="p">)</span>
+<span class="linenos"> 86</span>
+<span class="linenos"> 87</span>    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">RandomState</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+<span class="linenos"> 88</span>    <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span> <span class="o">=</span> <span class="n">w</span> <span class="o">*</span> <span class="mf">0.06</span><span class="p">,</span> <span class="n">h</span> <span class="o">*</span> <span class="mf">0.06</span>
+<span class="linenos"> 89</span>    <span class="n">src</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="n">w</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">h</span><span class="p">]])</span>
+<span class="linenos"> 90</span>
+<span class="linenos"> 91</span>    <span class="n">dst_dark</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">([[</span><span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">],</span> <span class="p">[</span><span class="n">w</span> <span class="o">-</span> <span class="n">dx</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="n">w</span><span class="p">,</span> <span class="n">h</span> <span class="o">-</span> <span class="n">dy</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">h</span><span class="p">]])</span>
+<span class="linenos"> 92</span>    <span class="n">warped_dark</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">warpPerspective</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">getPerspectiveTransform</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">dst_dark</span><span class="p">),</span> <span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">),</span> <span class="n">borderMode</span><span class="o">=</span><span class="n">cv2</span><span class="o">.</span><span class="n">BORDER_REFLECT_101</span><span class="p">)</span>
+<span class="linenos"> 93</span>    <span class="n">warped_dark</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">warped_dark</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mf">0.58</span><span class="p">,</span> <span class="mf">0.78</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">255</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+<span class="linenos"> 94</span>    <span class="n">warped_dark</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">GaussianBlur</span><span class="p">(</span><span class="n">warped_dark</span><span class="p">,</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="mi">0</span><span class="p">)</span>
+<span class="linenos"> 95</span>    <span class="n">aug_dark</span> <span class="o">=</span> <span class="n">Image</span><span class="o">.</span><span class="n">fromarray</span><span class="p">(</span><span class="n">warped_dark</span><span class="p">)</span>
+<span class="linenos"> 96</span>
+<span class="linenos"> 97</span>    <span class="n">dst_bright</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="n">w</span><span class="p">,</span> <span class="n">dy</span><span class="p">],</span> <span class="p">[</span><span class="n">w</span> <span class="o">-</span> <span class="n">dx</span><span class="p">,</span> <span class="n">h</span><span class="p">],</span> <span class="p">[</span><span class="n">dx</span><span class="p">,</span> <span class="n">h</span> <span class="o">-</span> <span class="n">dy</span><span class="p">]])</span>
+<span class="linenos"> 98</span>    <span class="n">warped_bright</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">warpPerspective</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">getPerspectiveTransform</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">dst_bright</span><span class="p">),</span> <span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">),</span> <span class="n">borderMode</span><span class="o">=</span><span class="n">cv2</span><span class="o">.</span><span class="n">BORDER_REFLECT_101</span><span class="p">)</span>
+<span class="linenos"> 99</span>    <span class="n">warped_bright</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">warped_bright</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mf">1.08</span><span class="p">,</span> <span class="mf">1.25</span><span class="p">)</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mf">8.0</span><span class="p">,</span> <span class="mf">20.0</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">255</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+<span class="linenos">100</span>    <span class="n">buf</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">()</span>
+<span class="linenos">101</span>    <span class="n">Image</span><span class="o">.</span><span class="n">fromarray</span><span class="p">(</span><span class="n">warped_bright</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;JPEG&quot;</span><span class="p">,</span> <span class="n">quality</span><span class="o">=</span><span class="mi">72</span><span class="p">)</span>
+<span class="linenos">102</span>    <span class="n">buf</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="linenos">103</span>    <span class="n">aug_bright</span> <span class="o">=</span> <span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">buf</span><span class="p">)</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">&quot;RGB&quot;</span><span class="p">)</span>
+<span class="linenos">104</span>
+<span class="linenos">105</span>    <span class="k">return</span> <span class="p">[</span>
+<span class="linenos">106</span>        <span class="p">(</span><span class="s2">&quot;flip&quot;</span><span class="p">,</span> <span class="n">aug_flip</span><span class="p">),</span>
+<span class="linenos">107</span>        <span class="p">(</span><span class="s2">&quot;zoom&quot;</span><span class="p">,</span> <span class="n">aug_zoom</span><span class="p">),</span>
+<span class="linenos">108</span>        <span class="p">(</span><span class="s2">&quot;dark_tilt&quot;</span><span class="p">,</span> <span class="n">aug_dark</span><span class="p">),</span>
+<span class="linenos">109</span>        <span class="p">(</span><span class="s2">&quot;bright_tilt&quot;</span><span class="p">,</span> <span class="n">aug_bright</span><span class="p">),</span>
+<span class="linenos">110</span>    <span class="p">]</span>
+<span class="linenos">111</span>
+<span class="linenos">112</span>
+<span class="linenos">113</span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">114</span>    <span class="n">items</span> <span class="o">=</span> <span class="n">_collect_deduplicated_images</span><span class="p">(</span><span class="n">BASE_DIR</span><span class="p">)</span>
+<span class="linenos">115</span>    <span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="n">it</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">items</span><span class="p">]</span>
+<span class="linenos">116</span>    <span class="n">groups</span> <span class="o">=</span> <span class="p">[</span><span class="n">_extract_group_id</span><span class="p">(</span><span class="n">it</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="k">for</span> <span class="n">it</span> <span class="ow">in</span> <span class="n">items</span><span class="p">]</span>
+<span class="linenos">117</span>
+<span class="linenos">118</span>    <span class="n">gss</span> <span class="o">=</span> <span class="n">GroupShuffleSplit</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.20</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
+<span class="linenos">119</span>    <span class="n">tr_idx</span><span class="p">,</span> <span class="n">val_idx</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">gss</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">groups</span><span class="p">))</span>
+<span class="linenos">120</span>
+<span class="linenos">121</span>    <span class="k">if</span> <span class="n">YOLO_DATASET_DIR</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+<span class="linenos">122</span>        <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">YOLO_DATASET_DIR</span><span class="p">)</span>
+<span class="linenos">123</span>
+<span class="linenos">124</span>    <span class="n">train_count</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos">125</span>    <span class="n">val_count</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos">126</span>
+<span class="linenos">127</span>    <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">tr_idx</span><span class="p">:</span>
+<span class="linenos">128</span>        <span class="n">lbl</span><span class="p">,</span> <span class="n">fname</span><span class="p">,</span> <span class="n">fpath</span> <span class="o">=</span> <span class="n">items</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+<span class="linenos">129</span>        <span class="n">stem</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">fname</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<span class="linenos">130</span>        <span class="n">dst_dir</span> <span class="o">=</span> <span class="n">YOLO_DATASET_DIR</span> <span class="o">/</span> <span class="s2">&quot;train&quot;</span> <span class="o">/</span> <span class="n">lbl</span>
+<span class="linenos">131</span>        <span class="n">dst_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="linenos">132</span>
+<span class="linenos">133</span>        <span class="n">img</span> <span class="o">=</span> <span class="n">ImageOps</span><span class="o">.</span><span class="n">exif_transpose</span><span class="p">(</span><span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">fpath</span><span class="p">))</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">&quot;RGB&quot;</span><span class="p">)</span>
+<span class="linenos">134</span>        <span class="n">img</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">dst_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">idx</span><span class="si">:</span><span class="s2">03d</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">stem</span><span class="si">}</span><span class="s2">_orig.jpg&quot;</span><span class="p">,</span> <span class="n">quality</span><span class="o">=</span><span class="mi">92</span><span class="p">)</span>
+<span class="linenos">135</span>        <span class="n">train_count</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="linenos">136</span>        <span class="k">for</span> <span class="n">tag</span><span class="p">,</span> <span class="n">aug_img</span> <span class="ow">in</span> <span class="n">_generate_camera_augmentations</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span> <span class="o">+</span> <span class="n">idx</span><span class="p">):</span>
+<span class="linenos">137</span>            <span class="n">aug_img</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">dst_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">idx</span><span class="si">:</span><span class="s2">03d</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">stem</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">tag</span><span class="si">}</span><span class="s2">.jpg&quot;</span><span class="p">,</span> <span class="n">quality</span><span class="o">=</span><span class="mi">90</span><span class="p">)</span>
+<span class="linenos">138</span>            <span class="n">train_count</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="linenos">139</span>
+<span class="linenos">140</span>    <span class="n">val_records</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Path</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos">141</span>    <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">val_idx</span><span class="p">:</span>
+<span class="linenos">142</span>        <span class="n">lbl</span><span class="p">,</span> <span class="n">fname</span><span class="p">,</span> <span class="n">fpath</span> <span class="o">=</span> <span class="n">items</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+<span class="linenos">143</span>        <span class="n">stem</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">fname</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<span class="linenos">144</span>        <span class="n">dst_dir</span> <span class="o">=</span> <span class="n">YOLO_DATASET_DIR</span> <span class="o">/</span> <span class="s2">&quot;val&quot;</span> <span class="o">/</span> <span class="n">lbl</span>
+<span class="linenos">145</span>        <span class="n">dst_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="linenos">146</span>
+<span class="linenos">147</span>        <span class="n">out_path</span> <span class="o">=</span> <span class="n">dst_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">idx</span><span class="si">:</span><span class="s2">03d</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">stem</span><span class="si">}</span><span class="s2">.jpg&quot;</span>
+<span class="linenos">148</span>        <span class="n">img</span> <span class="o">=</span> <span class="n">ImageOps</span><span class="o">.</span><span class="n">exif_transpose</span><span class="p">(</span><span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">fpath</span><span class="p">))</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">&quot;RGB&quot;</span><span class="p">)</span>
+<span class="linenos">149</span>        <span class="n">img</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">out_path</span><span class="p">,</span> <span class="n">quality</span><span class="o">=</span><span class="mi">95</span><span class="p">)</span>
+<span class="linenos">150</span>        <span class="n">val_records</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">lbl</span><span class="p">,</span> <span class="n">out_path</span><span class="p">))</span>
+<span class="linenos">151</span>        <span class="n">val_count</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="linenos">152</span>
+<span class="linenos">153</span>    <span class="nb">print</span><span class="p">(</span>
+<span class="linenos">154</span>        <span class="sa">f</span><span class="s2">&quot;Dataset YOLO siap (GroupShuffleSplit): train=</span><span class="si">{</span><span class="n">train_count</span><span class="si">}</span><span class="s2"> citra (dari </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tr_idx</span><span class="p">)</span><span class="si">}</span><span class="s2"> asli), &quot;</span>
+<span class="linenos">155</span>        <span class="sa">f</span><span class="s2">&quot;val=</span><span class="si">{</span><span class="n">val_count</span><span class="si">}</span><span class="s2"> citra (</span><span class="si">{</span><span class="nb">len</span><span class="p">({</span><span class="n">groups</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">val_idx</span><span class="p">})</span><span class="si">}</span><span class="s2"> grup lokasi baru)&quot;</span>
+<span class="linenos">156</span>    <span class="p">)</span>
+<span class="linenos">157</span>
+<span class="linenos">158</span>    <span class="n">model</span> <span class="o">=</span> <span class="n">YOLO</span><span class="p">(</span><span class="s2">&quot;yolov8n-cls.pt&quot;</span><span class="p">)</span>
+<span class="linenos">159</span>    <span class="n">model</span><span class="o">.</span><span class="n">train</span><span class="p">(</span>
+<span class="linenos">160</span>        <span class="n">data</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">YOLO_DATASET_DIR</span><span class="p">),</span>
+<span class="linenos">161</span>        <span class="n">epochs</span><span class="o">=</span><span class="mi">35</span><span class="p">,</span>
+<span class="linenos">162</span>        <span class="n">patience</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+<span class="linenos">163</span>        <span class="n">imgsz</span><span class="o">=</span><span class="mi">224</span><span class="p">,</span>
+<span class="linenos">164</span>        <span class="n">batch</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+<span class="linenos">165</span>        <span class="n">optimizer</span><span class="o">=</span><span class="s2">&quot;AdamW&quot;</span><span class="p">,</span>
+<span class="linenos">166</span>        <span class="n">device</span><span class="o">=</span><span class="s2">&quot;cpu&quot;</span><span class="p">,</span>
+<span class="linenos">167</span>        <span class="n">degrees</span><span class="o">=</span><span class="mf">12.0</span><span class="p">,</span>
+<span class="linenos">168</span>        <span class="n">translate</span><span class="o">=</span><span class="mf">0.12</span><span class="p">,</span>
+<span class="linenos">169</span>        <span class="n">scale</span><span class="o">=</span><span class="mf">0.35</span><span class="p">,</span>
+<span class="linenos">170</span>        <span class="n">perspective</span><span class="o">=</span><span class="mf">0.0005</span><span class="p">,</span>
+<span class="linenos">171</span>        <span class="n">hsv_h</span><span class="o">=</span><span class="mf">0.015</span><span class="p">,</span>
+<span class="linenos">172</span>        <span class="n">hsv_s</span><span class="o">=</span><span class="mf">0.45</span><span class="p">,</span>
+<span class="linenos">173</span>        <span class="n">hsv_v</span><span class="o">=</span><span class="mf">0.45</span><span class="p">,</span>
+<span class="linenos">174</span>        <span class="n">fliplr</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span>
+<span class="linenos">175</span>        <span class="n">erasing</span><span class="o">=</span><span class="mf">0.15</span><span class="p">,</span>
+<span class="linenos">176</span>        <span class="n">project</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">YOLO_PROJECT_DIR</span><span class="p">),</span>
+<span class="linenos">177</span>        <span class="n">name</span><span class="o">=</span><span class="s2">&quot;sandal_cls_v2&quot;</span><span class="p">,</span>
+<span class="linenos">178</span>        <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="linenos">179</span>        <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="linenos">180</span>    <span class="p">)</span>
+<span class="linenos">181</span>
+<span class="linenos">182</span>    <span class="n">best_weight</span> <span class="o">=</span> <span class="n">YOLO_PROJECT_DIR</span> <span class="o">/</span> <span class="s2">&quot;sandal_cls_v2&quot;</span> <span class="o">/</span> <span class="s2">&quot;weights&quot;</span> <span class="o">/</span> <span class="s2">&quot;best.pt&quot;</span>
+<span class="linenos">183</span>    <span class="k">if</span> <span class="ow">not</span> <span class="n">best_weight</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+<span class="linenos">184</span>        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Bobot terbaik tidak ditemukan: </span><span class="si">{</span><span class="n">best_weight</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">185</span>
+<span class="linenos">186</span>    <span class="n">eval_model</span> <span class="o">=</span> <span class="n">YOLO</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">best_weight</span><span class="p">))</span>
+<span class="linenos">187</span>    <span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+<span class="linenos">188</span>    <span class="k">for</span> <span class="n">lbl</span><span class="p">,</span> <span class="n">vpath</span> <span class="ow">in</span> <span class="n">val_records</span><span class="p">:</span>
+<span class="linenos">189</span>        <span class="n">res</span> <span class="o">=</span> <span class="n">eval_model</span><span class="p">(</span><span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">vpath</span><span class="p">)</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">&quot;RGB&quot;</span><span class="p">),</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<span class="linenos">190</span>        <span class="n">y_true</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">lbl</span><span class="p">)</span>
+<span class="linenos">191</span>        <span class="n">y_pred</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">names</span><span class="p">[</span><span class="n">res</span><span class="o">.</span><span class="n">probs</span><span class="o">.</span><span class="n">top1</span><span class="p">]))</span>
+<span class="linenos">192</span>
+<span class="linenos">193</span>    <span class="n">acc</span> <span class="o">=</span> <span class="n">accuracy_score</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">)</span> <span class="o">*</span> <span class="mf">100.0</span>
+<span class="linenos">194</span>    <span class="n">prec</span> <span class="o">=</span> <span class="n">precision_score</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">pos_label</span><span class="o">=</span><span class="s2">&quot;rapi&quot;</span><span class="p">)</span> <span class="o">*</span> <span class="mf">100.0</span>
+<span class="linenos">195</span>    <span class="n">rec</span> <span class="o">=</span> <span class="n">recall_score</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">pos_label</span><span class="o">=</span><span class="s2">&quot;rapi&quot;</span><span class="p">)</span> <span class="o">*</span> <span class="mf">100.0</span>
+<span class="linenos">196</span>    <span class="n">f1</span> <span class="o">=</span> <span class="n">f1_score</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">pos_label</span><span class="o">=</span><span class="s2">&quot;rapi&quot;</span><span class="p">)</span>
+<span class="linenos">197</span>    <span class="n">correct_n</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">t</span> <span class="o">==</span> <span class="n">p</span> <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">))</span>
+<span class="linenos">198</span>
+<span class="linenos">199</span>    <span class="nb">print</span><span class="p">(</span>
+<span class="linenos">200</span>        <span class="sa">f</span><span class="s2">&quot;Evaluasi YOLOv8n-cls (Unseen Groups Val </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">val_records</span><span class="p">)</span><span class="si">}</span><span class="s2"> citra): &quot;</span>
+<span class="linenos">201</span>        <span class="sa">f</span><span class="s2">&quot;Acc=</span><span class="si">{</span><span class="n">acc</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">% (</span><span class="si">{</span><span class="n">correct_n</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">val_records</span><span class="p">)</span><span class="si">}</span><span class="s2">), Prec=</span><span class="si">{</span><span class="n">prec</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">%, Rec=</span><span class="si">{</span><span class="n">rec</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">%, F1=</span><span class="si">{</span><span class="n">f1</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="linenos">202</span>    <span class="p">)</span>
+<span class="linenos">203</span>
+<span class="linenos">204</span>    <span class="n">targets</span> <span class="o">=</span> <span class="p">[</span><span class="n">BASE_DIR</span> <span class="o">/</span> <span class="s2">&quot;model_yolov8_sandal.pt&quot;</span><span class="p">]</span>
+<span class="linenos">205</span>    <span class="k">if</span> <span class="n">ROOT_MODELS_DIR</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+<span class="linenos">206</span>        <span class="n">targets</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ROOT_MODELS_DIR</span> <span class="o">/</span> <span class="s2">&quot;model_yolov8_sandal.pt&quot;</span><span class="p">)</span>
+<span class="linenos">207</span>    <span class="k">if</span> <span class="n">FALLBACK_DIR</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="ow">and</span> <span class="n">FALLBACK_DIR</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span> <span class="o">!=</span> <span class="n">BASE_DIR</span><span class="o">.</span><span class="n">resolve</span><span class="p">():</span>
+<span class="linenos">208</span>        <span class="n">targets</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">FALLBACK_DIR</span> <span class="o">/</span> <span class="s2">&quot;model_yolov8_sandal.pt&quot;</span><span class="p">)</span>
+<span class="linenos">209</span>
+<span class="linenos">210</span>    <span class="k">for</span> <span class="n">tgt</span> <span class="ow">in</span> <span class="n">targets</span><span class="p">:</span>
+<span class="linenos">211</span>        <span class="n">shutil</span><span class="o">.</span><span class="n">copy2</span><span class="p">(</span><span class="n">best_weight</span><span class="p">,</span> <span class="n">tgt</span><span class="p">)</span>
+<span class="linenos">212</span>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Bobot YOLO disalin ke: </span><span class="si">{</span><span class="n">tgt</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">213</span>
+<span class="linenos">214</span>
+<span class="linenos">215</span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="linenos">216</span>    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="ekstraksi_fitur_citra.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Analisis dan Klasifikasi Citra Digital: Kondisi Rak Sandal dan Sepatu</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#unduh-berkas-proyek">1. Unduh Berkas Proyek</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-dataset-dataset-fitur-citra-csv">2. Ringkasan Dataset (<code class="docutils literal notranslate"><span class="pre">dataset_fitur_citra.csv</span></code>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kode-sumber-lengkap-yolo-py">3. Kode Sumber Lengkap <code class="docutils literal notranslate"><span class="pre">yolo.py</span></code></a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Zaidan
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
